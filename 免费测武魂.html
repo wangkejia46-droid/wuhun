@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>免费测武魂</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Microsoft YaHei";
+}
+
+body{
+    background:black;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* 背景 */
+
+.bg{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:
+    radial-gradient(circle at top,
+    rgba(0,120,255,.35),
+    transparent 35%),
+    black;
+
+    z-index:-1;
+}
+
+/* 顶部 */
+
+.hero{
+    min-height:100vh;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+
+    padding:30px;
+}
+
+.hero h1{
+    font-size:90px;
+    margin-bottom:20px;
+}
+
+.subtitle{
+    color:#aaa;
+    font-size:24px;
+    margin-bottom:40px;
+}
+
+/* 图片区域 */
+
+.gallery{
+    display:flex;
+    gap:30px;
+    flex-wrap:wrap;
+    justify-content:center;
+
+    padding:60px 20px;
+}
+
+.card{
+    width:300px;
+
+    background:rgba(255,255,255,.05);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:25px;
+
+    overflow:hidden;
+
+    transition:.4s;
+}
+
+.card:hover{
+    transform:translateY(-10px) scale(1.03);
+}
+
+.card img{
+    width:100%;
+    height:260px;
+    object-fit:cover;
+    object-position:center;
+}
+
+.card h2{
+    padding:20px;
+    text-align:center;
+}
+
+.card p{
+    padding:0 20px 30px;
+    text-align:center;
+    color:#aaa;
+    line-height:1.7;
+}
+
+/* 按钮 */
+
+button{
+    padding:18px 45px;
+
+    border:none;
+    border-radius:999px;
+
+    background:white;
+    color:black;
+
+    font-size:22px;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.08);
+}
+
+/* 进度条 */
+
+.progress-area{
+
+    margin-top:50px;
+
+    width:600px;
+    max-width:90%;
+
+    display:none;
+}
+
+.progress-bar{
+
+    width:100%;
+    height:30px;
+
+    background:#222;
+
+    border-radius:999px;
+
+    overflow:hidden;
+
+    margin-top:15px;
+}
+
+.progress{
+
+    width:0%;
+
+    height:100%;
+
+    background:linear-gradient(
+    90deg,
+    #00aaff,
+    #00ff99
+    );
+
+    transition:.2s;
+}
+
+/* 结果 */
+
+.result{
+
+    margin-top:50px;
+
+    display:none;
+
+    animation:show 1s;
+}
+
+.result h2{
+
+    font-size:60px;
+
+    color:#00aaff;
+
+    margin-bottom:20px;
+}
+
+.result p{
+    color:#aaa;
+    font-size:22px;
+}
+
+@keyframes show{
+
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* footer */
+
+footer{
+
+    padding:80px 20px;
+
+    text-align:center;
+
+    color:#666;
+
+    line-height:2;
+}
+
+@media(max-width:900px){
+
+    .hero h1{
+        font-size:55px;
+    }
+
+    .subtitle{
+        font-size:18px;
+    }
+
+    .result h2{
+        font-size:40px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<section class="hero">
+
+    <h1>免费测武魂</h1>
+
+    <div class="subtitle">
+        免费觉醒 · 双生武魂检测 · 武魂真身激活
+    </div>
+
+    <button onclick="startTest()">
+        检测武魂
+    </button>
+
+    <!-- 进度条 -->
+
+    <div class="progress-area" id="progressArea">
+
+        <p>正在扫描灵魂波动...</p >
+
+        <div class="progress-bar">
+
+            <div class="progress" id="progress"></div>
+
+        </div>
+
+    </div>
+
+    <!-- 结果 -->
+
+    <div class="result" id="result">
+
+        <h2 id="soulName">
+            邪恶泡面武魂
+        </h2>
+
+        <p>
+            检测到你拥有极其罕见的远古猎奇武魂。
+        </p >
+
+    </div>
+
+</section>
+
+<!-- 图片区域 -->
+
+<section class="gallery">
+
+    <div class="card">
+
+        <img src=微信图片_20260522121221_6_2.jpg>
+
+        <h2>成功案例</h2>
+
+        <p>
+            三天觉醒双生武魂。
+        </p >
+
+    </div>
+
+    <div class="card">
+
+        <img src=微信图片_20260522122915_9_35.jpg>
+
+        <h2>奶龙的玉足</h2>
+
+        <p>
+            免费激活武魂真身。
+        </p >
+
+    </div>
+
+    <div class="card">
+
+        <img src=微信图片_20260522123058_10_35.jpg>
+
+        <h2>熊大的肛周</h2>
+
+        <p>
+            检测出远古邪魂。
+        </p >
+
+    </div>
+
+</section>
+
+<footer>
+
+微信号：Octopus0186<br>
+
+测试地址：善光寺1丁目レオパレスグリーン104<br>
+
+本网站最终解释权归本网站所有<br>
+
+每人仅限免费检测一次武魂。
+
+</footer>
+
+<script>
+
+const souls = [
+
+"婵姐的腋毛",
+"雨姐的黑丝",
+"老婆龙的脚趾",
+"自然女的国潮"
+
+
+];
+
+function startTest(){
+
+    document.getElementById("progressArea")
+    .style.display = "block";
+
+    document.getElementById("result")
+    .style.display = "none";
+
+    let progress = document.getElementById("progress");
+
+    let width = 0;
+
+    let timer = setInterval(()=>{
+
+        width += 1;
+
+        progress.style.width = width + "%";
+
+        if(width >= 100){
+
+            clearInterval(timer);
+
+            const randomSoul =
+            souls[Math.floor(Math.random()*souls.length)];
+
+            document.getElementById("soulName")
+            .innerText = randomSoul;
+
+            document.getElementById("result")
+            .style.display = "block";
+        }
+
+    },40);
+
+}
+
+</script>
+
+</body>
+</html>
